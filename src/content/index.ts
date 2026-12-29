@@ -1,0 +1,15 @@
+import type { Lesson } from './types';
+import { m01 } from './m01';
+import { m02 } from './m02';
+import { m38, m39, m40, m41 } from './cyber';
+import { parse } from './parse';
+import { m03, m04, m05 } from './addressing';
+import { m06, m07, m08 } from './models';
+import { m09, m10 } from './flow';
+import { m11, m12, m13 } from './routing';
+import { m14, m15, m16, m17 } from './routing2';
+import { m18, m19, m20, m21, m22 } from './switching';
+import { m23, m24, m25, m26, m27 } from './services';
+import { m28, m29, m30, m31, m32 } from './security';
+import { m33, m34, m35, m36, m37 } from './advanced';
+export const lessons: Record<number, Lesson> = { 1: m01, 2: m02, 3: parse(m03), 4: parse(m04), 5: parse(m05), 6: parse(m06), 7: parse(m07), 8: parse(m08), 9: parse(m09), 10: parse(m10), 11: parse(m11), 12: parse(m12), 13: parse(m13), 14: parse(m14), 15: parse(m15), 16: parse(m16), 17: parse(m17), 18: parse(m18), 19: parse(m19), 20: parse(m20), 21: parse(m21), 22: parse(m22), 23: parse(m23), 24: parse(m24), 25: parse(m25), 26: parse(m26), 27: parse(m27), 28: parse(m28), 29: parse(m29), 30: parse(m30), 31: parse(m31), 32: parse(m32), 33: parse(m33), 34: parse(m34), 35: parse(m35), 36: parse(m36), 37: parse(m37), 38: parse(m38), 39: parse(m39), 40: parse(m40), 41: parse(m41) };
