@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Device, kindOf } from './Device';
 import type { Lesson } from '../content/types';
 import { correct } from '../utils/grade';
 import { ipv6 } from '../utils/ipv6';
@@ -15,9 +16,12 @@ function Journey() {
   const steps = journey(remote), [at, text, sm, dm, si, di, ttl] = steps[i];
   const pick = (v: boolean) => { setRemote(v); setI(0); };
   return <div><button aria-pressed={!remote} onClick={() => pick(false)}>Same network</button> <button aria-pressed={remote} onClick={() => pick(true)}>Remote network</button>
-    <p className="hops">{nodes(remote).map((n, k) => <span key={n} className={k === at ? 'on' : ''} aria-current={k === at || undefined}>{n}</span>)}</p>
+    <svg className="path" style={{ maxWidth: nodes(remote).length * 130 }} viewBox={`0 0 ${nodes(remote).length * 70} 64`} role="img" aria-label={`Packet is at ${nodes(remote)[at]}`}>
+      <line x1="35" y1="22" x2={nodes(remote).length * 70 - 35} y2="22" />
+      {nodes(remote).map((n, k) => <g key={n} className={k === at ? 'on' : ''}><Device kind={kindOf(n)} x={k * 70 + 35} y={22} /><text x={k * 70 + 35} y="54" textAnchor="middle">{n}</text></g>)}</svg>
     <p aria-live="polite"><b>Step {i + 1} of {steps.length}.</b> {text}</p>
-    {sm && <dl>{[['Source MAC', sm], ['Destination MAC', dm], [ttl === '' ? 'ARP sender IP' : 'Source IP', si], [ttl === '' ? 'ARP target IP' : 'Destination IP', di], ['TTL', ttl === '' ? 'none (ARP)' : ttl]].map(([k, v]) => <div key={k}><dt style={{ textTransform: 'none' }}>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    {sm && <div className="headers"><div><b>Layer 2 frame</b><span>Source MAC <code>{sm}</code></span><span>Destination MAC <code>{dm}</code></span><small>Rewritten by each router</small></div>
+      <div><b>{ttl === '' ? 'ARP message' : 'Layer 3 packet'}</b><span>{ttl === '' ? 'Sender' : 'Source'} IP <code>{si}</code></span><span>{ttl === '' ? 'Target' : 'Destination'} IP <code>{di}</code></span><small>{ttl === '' ? 'Stays on the local network' : `TTL ${ttl}. IPs stay the same here (no NAT)`}</small></div></div>}
     <button disabled={i === 0} onClick={() => setI(i - 1)}>Previous hop</button> <button disabled={i === steps.length - 1} onClick={() => setI(i + 1)}>Next hop</button></div>;
 }
 const TABLE: Route[] = [{ prefix: '0.0.0.0', len: 0, via: '203.0.113.1' }, { prefix: '10.0.0.0', len: 8, via: '192.0.2.1' }, { prefix: '10.1.0.0', len: 16, via: '192.0.2.5' }, { prefix: '10.1.1.0', len: 24, via: '192.0.2.9' }];
@@ -50,9 +54,9 @@ const topo: Record<string, { n: number[][]; e: number[][] }> = {
 function Topology() {
   const [t, setT] = useState('Star'), g = topo[t];
   return <figure><div>{Object.keys(topo).map(k => <button key={k} aria-pressed={k === t} onClick={() => setT(k)}>{k}</button>)}</div>
-    <svg viewBox="0 0 320 200" role="img" aria-label={`${t} topology diagram`}>
+    <svg viewBox="0 0 320 210" role="img" aria-label={`${t} topology diagram`}>
       {g.e.map(([a, b], i) => <line key={i} x1={g.n[a][0]} y1={g.n[a][1]} x2={g.n[b][0]} y2={g.n[b][1]} />)}
-      {g.n.map(([x, y], i) => t === 'Bus' && i > 3 ? null : <circle key={i} cx={x} cy={y} r="10" />)}
+      {g.n.map(([x, y], i) => t === 'Bus' && i > 3 ? null : <Device key={i} x={x} y={y} kind={t === 'Mesh' ? 'router' : g.e.filter(e => e.includes(i)).length >= (t === 'Tree' ? 2 : 3) ? 'switch' : 'host'} />)}
     </svg></figure>;
 }
 
@@ -62,26 +66,27 @@ function Steps({ items }: { items: string[] }) {
     <button disabled={i === 0} onClick={() => setI(i - 1)}>Previous step</button> <button disabled={i === items.length - 1} onClick={() => setI(i + 1)}>Next step</button></div>;
 }
 
-function Quiz({ id, lesson, onScore }: { id: number; lesson: Lesson; onScore: (id: number, n: number) => void }) {
+export function Quiz({ id, lesson, onScore }: { id: number; lesson: Lesson; onScore: (id: number, n: number) => void }) {
   const [r, setR] = useState<Record<number, number[] | string>>({}), [sent, setSent] = useState(false);
   const score = lesson.quiz.filter((q, i) => correct(q, r[i])).length;
   return <section><h2>Quiz</h2>{lesson.quiz.map((q, i) => <fieldset key={i} disabled={sent}><legend>{i + 1}. {q.q}</legend>
+    <details><summary>Hint</summary>Think about what you read in “{q.s}”.</details>
     {typeof q.a === 'string' ? <input aria-label="Answer" value={(r[i] as string) ?? ''} onChange={e => setR({ ...r, [i]: e.target.value })} />
     : q.o!.map((o, j) => { const multi = (q.a as number[]).length > 1, cur = (r[i] as number[]) ?? [];
       return <label key={j}><input type={multi ? 'checkbox' : 'radio'} name={`q${i}`} checked={cur.includes(j)} onChange={() => setR({ ...r, [i]: !multi ? [j] : cur.includes(j) ? cur.filter(x => x !== j) : [...cur, j] })} /> {o}</label>; })}
-    {sent && <p>{correct(q, r[i]) ? 'Correct. ' : `Incorrect. Answer: ${typeof q.a === 'string' ? q.a : q.a.map(j => q.o![j]).join(', ')}. Revise “${q.s}”. `}{q.why}</p>}
+    {sent && <p className={correct(q, r[i]) ? 'ok' : 'no'}>{correct(q, r[i]) ? 'Correct. ' : `Incorrect. Answer: ${typeof q.a === 'string' ? q.a : q.a.map(j => q.o![j]).join(', ')}. Revise “${q.s}”. `}{q.why}</p>}
   </fieldset>)}
-  {sent ? <><p role="status">Score: {score} of {lesson.quiz.length}</p><button onClick={() => { setR({}); setSent(false); }}>Retake quiz</button></>
+  {sent ? <><p role="status">Score: {score} of {lesson.quiz.length}</p><progress aria-label="Score" value={score} max={lesson.quiz.length} /><button onClick={() => { setR({}); setSent(false); }}>Retake quiz</button></>
     : <button onClick={() => { setSent(true); onScore(id, score); }}>Submit answers</button>}</section>;
 }
 
 export function LessonView({ id, lesson, best, onScore }: { id: number; lesson: Lesson; best?: number; onScore: (id: number, n: number) => void }) {
-  return <>{lesson.short && <p><em>Short notes. The full lesson, diagrams and lab are not written yet.</em></p>}{lesson.sections.map(s => <section key={s.h}><h2>{s.h}</h2>
+  return <>{lesson.short && <p><em>Short notes. The full lesson, diagrams and lab are not written yet.</em></p>}{lesson.sections.map(s => <section key={s.h} id={`s${lesson.sections.indexOf(s)}`} tabIndex={-1}><h2>{s.h}</h2>
     {s.p?.map(x => <p key={x}>{x}</p>)}
     {s.list && <ol>{s.list.map(x => <li key={x}>{x.startsWith('https') ? <a href={x} target="_blank" rel="noreferrer">{x}</a> : x}</li>)}</ol>}
     {s.h === 'Layer explorer' ? <Explorer rows={s.table!} /> : s.table && <div className="scroll"><table><tbody>{s.table.map((row, i) => <tr key={row}>{row.split('|').map((c, j) => i ? <td key={j}>{c}</td> : <th key={j}>{c}</th>)}</tr>)}</tbody></table></div>}
     {s.steps && <Steps items={s.steps} />}
-    {s.code && <pre className="scroll">{s.code}</pre>}
+    {s.code && <><button onClick={() => navigator.clipboard?.writeText(s.code!)}>Copy code</button><pre className="scroll">{s.code}</pre></>}
     {s.h === 'Topologies' && <Topology />}
     {s.h === 'Binary and hex' && <Bits />}
     {s.h === 'The journey' && <Journey />}
