@@ -82,3 +82,14 @@ If NetAcademy is useful to you, you can support its development:
 
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/bhaktabsharma)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/bhaktabsharma)
+
+## Screenshots
+
+![Roadmap dashboard](docs/screenshots/dashboard.png)
+![Network playground](docs/screenshots/playground.png)
+![Packet capture centre](docs/screenshots/captures.png)
+![Cisco CLI emulator](docs/screenshots/cisco-cli.png)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [current audit](AUDIT.md). The Cisco CLI and playground are training models, and the labs have not been run in Packet Tracer.
