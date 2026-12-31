@@ -9,7 +9,7 @@ export function search(query: string, mods: { id: number; title: string }[], les
   return mods.flatMap(m => {
     const secs = lessons[m.id]?.sections ?? [], inTitle = m.title.toLowerCase().includes(k);
     let i = secs.findIndex(s => s.h.toLowerCase().includes(k)), rank = 1;
-    if (i < 0) { i = secs.findIndex(s => JSON.stringify(s).toLowerCase().includes(k)); rank = 2; }
+    if (i < 0) { i = secs.findIndex(s => Object.values(s).flat().join(' ').toLowerCase().includes(k)); rank = 2; }
     if (!inTitle && i < 0) return [];
     return [{ id: m.id, title: m.title, section: inTitle ? -1 : i, heading: inTitle ? '' : secs[i].h, rank: inTitle ? 0 : rank }];
   }).sort((a, b) => a.rank - b.rank).slice(0, 10);

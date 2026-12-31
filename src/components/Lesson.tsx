@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Device, kindOf } from './Device';
-import type { Lesson } from '../content/types';
+import type { Lesson, Question } from '../content/types';
 import { correct } from '../utils/grade';
 import { ipv6 } from '../utils/ipv6';
 import { journey, nodes } from '../utils/journey';
@@ -66,16 +66,20 @@ function Steps({ items }: { items: string[] }) {
     <button disabled={i === 0} onClick={() => setI(i - 1)}>Previous step</button> <button disabled={i === items.length - 1} onClick={() => setI(i + 1)}>Next step</button></div>;
 }
 
+export function QuestionCard({ q, i, value, sent, onChange }: { q: Question; i: number; value?: number[] | string; sent: boolean; onChange: (v: number[] | string) => void }) {
+  return <fieldset disabled={sent}><legend>{i + 1}. {q.q}</legend>
+    <details><summary>Hint</summary>Review: {q.s}.</details>
+    {typeof q.a === 'string' ? <input aria-label="Answer" value={(value as string) ?? ''} onChange={e => onChange(e.target.value)} />
+    : q.o!.map((o, j) => { const multi = (q.a as number[]).length > 1, cur = (value as number[]) ?? [];
+      return <label key={j}><input type={multi ? 'checkbox' : 'radio'} name={`q${i}`} checked={cur.includes(j)} onChange={() => onChange(!multi ? [j] : cur.includes(j) ? cur.filter(x => x !== j) : [...cur, j])} /> {o}</label>; })}
+    {sent && <p className={correct(q, value) ? 'ok' : 'no'}>{correct(q, value) ? 'Correct. ' : `Incorrect. Answer: ${typeof q.a === 'string' ? q.a : q.a.map(j => q.o![j]).join(', ')}. Revise “${q.s}”. `}{q.why}</p>}
+  </fieldset>;
+}
+
 export function Quiz({ id, lesson, onScore }: { id: number; lesson: Lesson; onScore: (id: number, n: number) => void }) {
   const [r, setR] = useState<Record<number, number[] | string>>({}), [sent, setSent] = useState(false);
   const score = lesson.quiz.filter((q, i) => correct(q, r[i])).length;
-  return <section><h2>Quiz</h2>{lesson.quiz.map((q, i) => <fieldset key={i} disabled={sent}><legend>{i + 1}. {q.q}</legend>
-    <details><summary>Hint</summary>Think about what you read in “{q.s}”.</details>
-    {typeof q.a === 'string' ? <input aria-label="Answer" value={(r[i] as string) ?? ''} onChange={e => setR({ ...r, [i]: e.target.value })} />
-    : q.o!.map((o, j) => { const multi = (q.a as number[]).length > 1, cur = (r[i] as number[]) ?? [];
-      return <label key={j}><input type={multi ? 'checkbox' : 'radio'} name={`q${i}`} checked={cur.includes(j)} onChange={() => setR({ ...r, [i]: !multi ? [j] : cur.includes(j) ? cur.filter(x => x !== j) : [...cur, j] })} /> {o}</label>; })}
-    {sent && <p className={correct(q, r[i]) ? 'ok' : 'no'}>{correct(q, r[i]) ? 'Correct. ' : `Incorrect. Answer: ${typeof q.a === 'string' ? q.a : q.a.map(j => q.o![j]).join(', ')}. Revise “${q.s}”. `}{q.why}</p>}
-  </fieldset>)}
+  return <section><h2>Quiz</h2>{lesson.quiz.map((q, i) => <QuestionCard key={i} q={q} i={i} value={r[i]} sent={sent} onChange={v => setR({ ...r, [i]: v })} />)}
   {sent ? <><p role="status">Score: {score} of {lesson.quiz.length}</p><progress aria-label="Score" value={score} max={lesson.quiz.length} /><button onClick={() => { setR({}); setSent(false); }}>Retake quiz</button></>
     : <button onClick={() => { setSent(true); onScore(id, score); }}>Submit answers</button>}</section>;
 }

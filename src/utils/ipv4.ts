@@ -1,6 +1,6 @@
 export const toInt = (ip: string) => {
   const p = ip.trim().split('.');
-  if (p.length !== 4 || p.some(o => !/^\d{1,3}$/.test(o) || +o > 255)) return null;
+  if (p.length !== 4 || p.some(o => !/^(0|[1-9]\d{0,2})$/.test(o) || +o > 255)) return null;
   return p.reduce((n, o) => n * 256 + +o, 0);
 };
 export const toIp = (n: number) => [24, 16, 8, 0].map(s => Math.floor(n / 2 ** s) % 256).join('.');

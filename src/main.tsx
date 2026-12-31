@@ -8,7 +8,14 @@ import { lessons } from './content';
 import { Exam } from './components/Exam';
 import { Glossary } from './components/Glossary';
 import { Device } from './components/Device';
+import { cleanDone, cleanScores } from './utils/progress';
 import { search } from './utils/search';
+import { Playground } from './components/Playground';
+import { Captures } from './components/Captures';
+import { IosLab } from './components/IosLab';
+import { Labs } from './components/Labs';
+import { labs } from './data/labs';
+import { Tools } from './components/Tools';
 import { Terminal } from './components/Terminal';
 
 const loadTheme = () => { try { const t = localStorage.getItem('netacademy:theme'); if (t === 'light' || t === 'dark') return t; } catch {} return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; };
@@ -30,11 +37,11 @@ function Search() {
 const SCORES = 'netacademy:scores';
 type Scores = Record<string, number>;
 const okScores = (v: unknown): v is Scores => !!v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every(n => Number.isInteger(n) && n >= 0);
-const loadScores = (): Scores => { try { const v = JSON.parse(localStorage.getItem(SCORES) ?? '{}'); return okScores(v) ? v : {}; } catch { return {}; } };
+const loadScores = (): Scores => { try { const v = JSON.parse(localStorage.getItem(SCORES) ?? '{}'); return okScores(v) ? cleanScores(v, id => lessons[id]?.quiz.length ?? 0) : {}; } catch { return {}; } };
 
 const KEY = 'netacademy:v1';
 const valid = (v: unknown): v is number[] => Array.isArray(v) && v.every(i => modules.some(m => m.id === i));
-const load = (): number[] => { try { const v = JSON.parse(localStorage.getItem(KEY) ?? '[]'); return valid(v) ? v : []; } catch { return []; } };
+const load = (): number[] => { try { const v = JSON.parse(localStorage.getItem(KEY) ?? '[]'); return valid(v) ? cleanDone(v) : []; } catch { return []; } };
 
 function Calculator() {
   const [ip, setIp] = useState('192.168.1.130'), [p, setP] = useState(26);
@@ -68,15 +75,16 @@ function App() {
   const m = modules.find(x => hash === `#/module/${x.id}`);
   const next = modules.find(x => !done.includes(x.id));
   const exportIt = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, done, scores })])); a.download = 'progress.json'; a.click(); };
-  const importIt = async (f?: File) => { if (!f) return; try { const d = JSON.parse(await f.text()); if (d.version !== 1 || !valid(d.done) || (d.scores !== undefined && !okScores(d.scores))) throw 0; setDone(d.done); setScores(d.scores ?? {}); setMsg('Progress imported.'); } catch { setMsg('That file is not a NetAcademy progress file.'); } };
+  const importIt = async (f?: File) => { if (!f) return; try { const d = JSON.parse(await f.text()); if (d.version !== 1 || !valid(d.done) || (d.scores !== undefined && !okScores(d.scores))) throw 0; setDone(cleanDone(d.done)); setScores(cleanScores(d.scores ?? {}, id => lessons[id]?.quiz.length ?? 0)); setMsg('Progress imported.'); } catch { setMsg('That file is not a NetAcademy progress file.'); } };
   return <>
     <header><a className="brand" href="#/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0c1b33" /><path d="M16 8L7 23h18z" fill="none" stroke="#38bdf8" strokeWidth="2" /><g fill="#fbbf24"><circle cx="16" cy="8" r="3.5" /><circle cx="7" cy="23" r="3.5" /><circle cx="25" cy="23" r="3.5" /></g></svg>NetAcademy</a>
-      <nav>{[['#/', 'Roadmap'], ['#/subnet', 'Subnet Calculator'], ['#/practice', 'Terminal'], ['#/exam', 'Practice exam'], ['#/glossary', 'Glossary']].map(([h, t]) => <a key={h} href={h} aria-current={(hash || '#/') === h ? 'page' : undefined}>{t}</a>)}</nav>
+      <nav>{[['#/', 'Roadmap'], ['#/subnet', 'Subnet Calculator'], ['#/tools', 'Tools'], ['#/practice', 'Terminal'], ['#/ios', 'Cisco CLI'], ['#/labs', 'Labs'], ['#/pcap', 'Captures'], ['#/playground', 'Playground'], ['#/exam', 'Exams'], ['#/glossary', 'Glossary']].map(([h, t]) => <a key={h} href={h} aria-current={(hash || '#/') === h ? 'page' : undefined}>{t}</a>)}</nav>
       <Search /><button onClick={toggle}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button></header>
-    <main>{hash === '#/subnet' ? <Calculator /> : hash === '#/glossary' ? <Glossary /> : hash === '#/exam' ? <Exam /> : hash === '#/practice' ? <Terminal /> : m ? <section>
+    <main>{hash === '#/subnet' ? <Calculator /> : hash === '#/playground' ? <Playground /> : hash === '#/pcap' ? <Captures /> : hash === '#/ios' ? <IosLab /> : hash === '#/labs' ? <Labs /> : hash === '#/tools' ? <Tools /> : hash === '#/glossary' ? <Glossary /> : hash === '#/exam' ? <Exam /> : hash === '#/practice' ? <Terminal /> : m ? <section>
       <h1>{m.id}. {m.title}</h1>
       <p>Recommended first: {m.pre.length ? m.pre.map(i => <a className="pill" key={i} href={`#/module/${i}`}>Module {i} </a>) : 'nothing, start here'}</p>
       <div className="lesson"><aside className="toc" aria-label="On this page">{lessons[m.id]?.sections.map((s, i) => <button key={s.h} onClick={() => go(`s${i}`)}>{s.h}</button>)}</aside><div>
+      {labs.some(l => l.module === m.id) && <p><a className="pill" href="#/labs">A practical lab covers this module</a></p>}
       {lessons[m.id] ? <LessonView key={m.id} id={m.id} lesson={lessons[m.id]} best={scores[m.id]} onScore={onScore} /> : <p>The lesson for this module is not written yet.</p>}
       <button onClick={() => setDone(done.includes(m.id) ? done.filter(i => i !== m.id) : [...done, m.id])}>{done.includes(m.id) ? 'Unmark as studied' : 'Mark as studied'}</button>
       <div className="pager">{[-1, 1].map(d => { const x = modules[modules.indexOf(m) + d]; return x ? <a key={d} className="pill" href={`#/module/${x.id}`}>{d < 0 ? 'Previous' : 'Next'}: {x.title}</a> : <span key={d} />; })}</div>
@@ -91,7 +99,7 @@ function App() {
       {phases.filter((_, i) => tab < 0 || i === tab).map(p => <section key={p.name}><h2>{p.name}</h2><progress aria-label={`${p.name} progress`} value={p.modules.filter(x => done.includes(x.id)).length} max={p.modules.length} />
         <div className="grid">{p.modules.map(x => <a key={x.id} className={done.includes(x.id) ? 'card done' : 'card'} href={`#/module/${x.id}`}><small>Module {x.id}</small><b>{x.title}</b>
           <small>{done.includes(x.id) ? 'Studied' : 'Not studied'}{scores[x.id] !== undefined && lessons[x.id] ? `, best quiz ${scores[x.id]}/${lessons[x.id].quiz.length}` : ''}</small></a>)}</div></section>)}
-      <button onClick={exportIt}>Export progress</button> <label>Import progress <input type="file" accept=".json" onChange={e => importIt(e.target.files?.[0])} /></label>
+      <button onClick={exportIt}>Export progress</button> <label>Import progress <input type="file" accept=".json" onChange={e => { importIt(e.target.files?.[0]); e.target.value = ''; }} /></label>
     </>}<p role="status">{msg}</p></main>
   </>;
 }

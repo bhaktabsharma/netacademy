@@ -58,7 +58,7 @@ Modules 09, 18, 21, 23 and 30.
 Interception (man in the middle) is often the result of these. Weak segmentation lets one compromise spread, and clear-text management exposes credentials: use SSH, SNMPv3 and a management VLAN.
 = Hardening commands
 | Where|Command
-| Global|ip dhcp snooping, ip arp inspection vlan 10
+| Global|ip dhcp snooping, ip dhcp snooping vlan 10, ip arp inspection vlan 10
 | Untrusted port|ip dhcp snooping limit rate 10, ip verify source
 | Access port|switchport mode access, switchport nonegotiate, switchport port-security
 | Edge port|spanning-tree bpduguard enable

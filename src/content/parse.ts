@@ -12,7 +12,7 @@ export function parse(src: string): Lesson {
     else if (tag === 'C ') challenge.task = x;
     else if (tag === 'H ') challenge.hints.push(x);
     else if (tag === 'S ') challenge.solution = x;
-    else if (tag === '? ') { const [s, q, why, right, ...o] = x.split(' # '), at = quiz.length % (o.length + 1); o.splice(at, 0, right); quiz.push({ s, q, o, a: [at], why }); }
+    else if (tag === '? ') { const [s, q, why, right, ...o] = x.split(' # '), at = [...q].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % (o.length + 1); o.splice(at, 0, right); quiz.push({ s, q, o, a: [at], why }); }
     else if (tag === '! ') { const [s, q, why, a] = x.split(' # '); quiz.push({ s, q, a, why }); }
     else (cur.p ??= []).push(line);
   }
