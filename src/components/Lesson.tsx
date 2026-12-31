@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Visuals } from './Visuals';
 import { Device, kindOf } from './Device';
 import type { Lesson, Question } from '../content/types';
 import { correct } from '../utils/grade';
@@ -89,6 +90,8 @@ export function LessonView({ id, lesson, best, onScore }: { id: number; lesson: 
     {s.p?.map(x => <p key={x}>{x}</p>)}
     {s.list && <ol>{s.list.map(x => <li key={x}>{x.startsWith('https') ? <a href={x} target="_blank" rel="noreferrer">{x}</a> : x}</li>)}</ol>}
     {s.h === 'Layer explorer' ? <Explorer rows={s.table!} /> : s.table && <div className="scroll"><table><tbody>{s.table.map((row, i) => <tr key={row}>{row.split('|').map((c, j) => i ? <td key={j}>{c}</td> : <th key={j}>{c}</th>)}</tr>)}</tbody></table></div>}
+    {s.practice && <ol>{s.practice.map(([q, hint, answer]) => <li key={q}><p>{q}</p><details><summary>Hint</summary><p>{hint}</p></details><details><summary>Answer</summary><p>{answer}</p></details></li>)}</ol>}
+    {s.visuals && <Visuals items={s.visuals} />}
     {s.steps && <Steps items={s.steps} />}
     {s.code && <><button onClick={() => navigator.clipboard?.writeText(s.code!)}>Copy code</button><pre className="scroll">{s.code}</pre></>}
     {s.h === 'Topologies' && <Topology />}

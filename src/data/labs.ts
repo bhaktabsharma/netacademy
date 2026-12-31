@@ -1,9 +1,10 @@
+import { moreLabs } from './labs2';
 export type Lab = {
   id: string; title: string; level: 'Beginner' | 'Intermediate' | 'Advanced'; module: number; scenario: string; topology: string; devices: string;
   objectives: string[]; addresses: string[]; tasks: string[]; hints: string[]; verify: string[]; expected: string[]; trouble: string[]; solution: string;
 };
 // Address rows are Device|Interface|Address/prefix|Gateway. Trouble rows are Symptom|Fix.
-export const labs: Lab[] = [
+const coreLabs: Lab[] = [
   { id: 'subnet', title: 'Subnet a small office', level: 'Beginner', module: 4,
     scenario: 'Split 192.168.10.0/24 so two departments get separate networks on one router.',
     objectives: ['Plan two /26 subnets', 'Configure router interfaces', 'Verify routing between connected networks'],
@@ -137,3 +138,5 @@ access-list 101 permit ip any any
 interface g0/0
  ip access-group 101 in` },
 ];
+
+export const labs: Lab[] = [...coreLabs, ...moreLabs];

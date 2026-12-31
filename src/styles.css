@@ -47,3 +47,10 @@ textarea,select{font:14px var(--mono);color:inherit;background:var(--s1);border:
 @media(max-width:1000px){header nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-right:40px;mask-image:linear-gradient(90deg,#000 90%,transparent)}.clock{top:96px}}details h3{margin:14px 0 4px}
 .packets{font:13px var(--mono);white-space:nowrap}.packets td{padding:4px 8px}@media(max-width:1300px){header nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-right:40px}.clock{top:96px}}
 .pg{display:block;width:100%;max-width:640px;margin:auto}main .pg line.on{stroke:var(--amb);stroke-width:3}main .pg line.down{stroke:var(--no);stroke-dasharray:3 7;animation:none}.pg .on circle{stroke:var(--amb);stroke-width:3}
+
+.visual{margin:1rem 0;max-width:40rem}.visual img{max-width:100%;height:auto}.visual dialog{max-width:95vw}
+.flow{width:100%;font-size:11px}.flow line{stroke:currentColor}.flow text,.flow polygon{fill:currentColor;stroke:none}
+.packet{display:flex;flex-wrap:wrap}.packet div{box-sizing:border-box;border:1px solid currentColor;text-align:center;padding:.4rem}.packet small{display:block}
+.packet div{overflow-wrap:anywhere}.stack div{display:flex;gap:.75rem;border:1px solid currentColor;margin-bottom:-1px;padding:.35rem .6rem}.stack dt{flex:0 0 42%;font-weight:600}.stack dd{margin:0}
+.packet b{white-space:pre-line;font-size:.75rem}.packet div{padding:.4rem .1rem}.visual .flow{max-width:none;padding:0;font-size:13px}.visual .flow text{font-size:13px}.stack dt{flex-basis:36%}
+.visual .topo text{font-size:11px}.topo .dev circle{fill:var(--bg,Canvas);stroke:currentColor}.topo .dev path{fill:none;stroke:currentColor}
