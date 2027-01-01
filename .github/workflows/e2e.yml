@@ -17,3 +17,4 @@ jobs:
           npx vite preview --port 4173 &
           sleep 5
           python scripts/smoke.py
+          python scripts/qa.py

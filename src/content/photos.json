@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ws-9",
+  "ok": true,
+  "module": 9,
+  "heading": "ICMP",
+  "src": "images/wireshark-icmp.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark showing real ping requests and replies.",
+  "caption": "Wireshark showing real ping requests and replies. Loopback interface, so MAC addresses are zero.",
+  "credit": "Own capture of loopback traffic, NetAcademy"
+ },
+ {
+  "id": "ws-7",
+  "ok": true,
+  "module": 7,
+  "heading": "Handshake and closing",
+  "src": "images/wireshark-tcp.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark showing a real TCP connection from handshake to close.",
+  "caption": "Wireshark showing a real TCP connection from handshake to close. Loopback interface, so MAC addresses are zero.",
+  "credit": "Own capture of loopback traffic, NetAcademy"
+ },
+ {
+  "id": "ws-28",
+  "ok": true,
+  "module": 28,
+  "heading": "Web and TLS",
+  "src": "images/wireshark-http.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark showing a real HTTP GET and its 200 OK reply.",
+  "caption": "Wireshark showing a real HTTP GET and its 200 OK reply. Loopback interface, so MAC addresses are zero.",
+  "credit": "Own capture of loopback traffic, NetAcademy"
+ },
+ {
+  "id": "ws-32",
+  "ok": true,
+  "module": 32,
+  "heading": "Capturing",
+  "src": "images/wireshark-http.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark window: packet list, packet details and raw bytes.",
+  "caption": "Wireshark window: packet list, packet details and raw bytes. Loopback interface, so MAC addresses are zero.",
+  "credit": "Own capture of loopback traffic, NetAcademy"
+ }
+]

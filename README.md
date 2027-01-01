@@ -16,17 +16,43 @@ NetAcademy is a free-to-use, browser-based learning app for computer networking.
 
 > **No account or setup is needed to learn online.** Your study progress and best quiz scores are saved in your browser. Export a JSON backup from the roadmap if you want to move or preserve your progress.
 
-## See it in action
+## Screenshots
 
-| Follow the roadmap | Learn in a module |
-|:---:|:---:|
-| <img src="public/screenshots/roadmap.png" alt="NetAcademy roadmap showing study progress and networking module cards" width="600"> | <img src="public/screenshots/lesson.png" alt="Subnetting lesson with objectives, a table of prefix sizes, and a section navigation menu" width="600"> |
-| Track modules studied, quiz results, and six curriculum phases. | Read a lesson section by section, follow prerequisites, and check understanding with a quiz. |
+**Roadmap**
 
-| Calculate a subnet | Practice troubleshooting |
-|:---:|:---:|
-| <img src="public/screenshots/subnet-calculator.png" alt="Interactive IPv4 subnet calculator showing network and host bits and address ranges" width="600"> | <img src="public/screenshots/terminal.png" alt="NetAcademy simulated Linux terminal with networking missions" width="600"> |
-| Change an IPv4 prefix and inspect the mask, wildcard, network, broadcast, host range, and host count. | Run simulated Linux or Windows networking commands, complete missions, and investigate fault tickets. |
+<img src="docs/screenshots/roadmap.png" alt="NetAcademy roadmap" width="800">
+
+**Lesson workspace**
+
+<img src="docs/screenshots/lesson.png" alt="NetAcademy lesson workspace" width="800">
+
+**Subnet tools**
+
+<img src="docs/screenshots/subnet.png" alt="NetAcademy subnet tools" width="800">
+
+**Network playground**
+
+<img src="docs/screenshots/playground.png" alt="NetAcademy network playground" width="800">
+
+**Cisco CLI emulator**
+
+<img src="docs/screenshots/cisco-cli.png" alt="NetAcademy cisco cli emulator" width="800">
+
+**Packet capture centre**
+
+<img src="docs/screenshots/captures.png" alt="NetAcademy packet capture centre" width="800">
+
+**Packet Tracer labs**
+
+<img src="docs/screenshots/labs.png" alt="NetAcademy packet tracer labs" width="800">
+
+**Practice exam**
+
+<img src="docs/screenshots/exam.png" alt="NetAcademy practice exam" width="800">
+
+**Terminal practice**
+
+<img src="docs/screenshots/terminal.png" alt="NetAcademy terminal practice" width="800">
 
 ## How to learn
 
@@ -40,6 +66,9 @@ NetAcademy is a free-to-use, browser-based learning app for computer networking.
 
 - **A guided networking roadmap** with phase filters, module prerequisites, overall study progress, and per-phase progress.
 - **Lessons and quizzes across all 41 modules.** Scores are retained as your best result; modules with a best score below 70% are surfaced for review.
+- **Lesson visuals and practice** in every module: diagrams, packet layouts, and questions with hints and answers.
+- **Seventeen written labs** with topology diagrams. They have not been run in Packet Tracer.
+- **VLSM, summarisation and ACL tools, a Cisco CLI model, a network playground and synthetic packet captures.** See [simulator limits](docs/SIMULATORS.md).
 - **IPv4 subnet calculator** with selectable prefixes, a network/host bit view, and copyable subnet results.
 - **Simulated Linux and Windows terminal** with seven guided command missions and four troubleshooting tickets. It is an educational simulator, not a connection to a real shell or network.
 - **Ten-question practice exams** drawn from across the curriculum, with a fresh randomized set when you start another exam.
@@ -73,6 +102,8 @@ Vite prints a local URL (usually `http://localhost:5173`). To run the checks and
 
 ```bash
 npm test
+npm run check:visuals
+npm run lint
 npm run build
 ```
 
@@ -82,13 +113,6 @@ If NetAcademy is useful to you, you can support its development:
 
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/bhaktabsharma)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/bhaktabsharma)
-
-## Screenshots
-
-![Roadmap dashboard](docs/screenshots/dashboard.png)
-![Network playground](docs/screenshots/playground.png)
-![Packet capture centre](docs/screenshots/captures.png)
-![Cisco CLI emulator](docs/screenshots/cisco-cli.png)
 
 ## Contributing
 

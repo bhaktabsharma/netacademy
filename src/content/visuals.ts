@@ -1,4 +1,5 @@
 import type { Lesson, Visual } from './types';
+import photos from './photos.json';
 
 const P = (caption: string, fields: [string, number][], total = 32): Visual => ({ type: 'packet', caption, alt: `${caption} Fields: ${fields.map(f => f[0]).join(', ')}`, fields, total });
 // rows are written as 'name=detail;name=detail'
@@ -6,7 +7,7 @@ const S = (caption: string, rows: string): Visual => ({ type: 'stack', caption, 
 const F = (caption: string, actors: string[], messages: [number, number, string][]): Visual => ({ type: 'flow', caption, alt: `${caption} Messages in order: ${messages.map(m => m[2]).join(', ')}`, actors, messages });
 
 // nodes 'name,x,y;...' and links 'a>b=label;...'
-const N = (caption: string, nodes: string, links: string): Visual => ({ type: 'net', caption,
+export const N = (caption: string, nodes: string, links: string): Visual => ({ type: 'net', caption,
   alt: `${caption} Links: ${links.replace(/>/g, ' to ').replace(/=/g, ', ')}`,
   nodes: nodes.split(';').map(n => { const [name, x, y] = n.split(','); return [name, +x, +y] as [string, number, number]; }),
   links: links.split(';').map(l => { const [ends, t] = l.split('='), [a, b] = ends.split('>'); return [a, b, t] as [string, string, string]; }) });
@@ -226,4 +227,5 @@ export const visuals: Record<number, Record<string, Visual[]>> = {
 export function addVisuals(lessons: Record<number, Lesson>) {
   for (const [id, byHeading] of Object.entries(visuals))
     for (const s of lessons[+id].sections) if (byHeading[s.h]) s.visuals = byHeading[s.h];
+  for (const p of photos.filter(p => p.ok)) for (const s of lessons[p.module].sections) if (s.h === p.heading) s.visuals = [...(s.visuals ?? []), { ...p, type: 'image' }];
 }

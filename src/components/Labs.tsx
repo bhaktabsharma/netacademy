@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { labs } from '../data/labs';
+import { labDiagrams } from '../data/labDiagrams';
+import { Visuals } from './Visuals';
 
 const List = ({ title, items }: { title: string; items: string[] }) => <><h3>{title}</h3><ul>{items.map(x => <li key={x}>{x}</li>)}</ul></>;
 
@@ -13,7 +15,7 @@ export function Labs() {
     {shown.map(l => <details key={l.id}><summary>{l.title} <span className="pill">{l.level}</span></summary>
       <p>{l.scenario} <a href={`#/module/${l.module}`}>Read module {l.module}</a></p>
       <List title="Objectives" items={l.objectives} />
-      <h3>Topology</h3><pre>{l.topology}</pre><p>{l.devices}</p>
+      <h3>Topology</h3><Visuals items={[labDiagrams[l.id]]} /><pre>{l.topology}</pre><p>{l.devices}</p>
       <h3>Addressing</h3><div className="scroll"><table><tbody><tr>{['Device', 'Interface', 'Address', 'Gateway'].map(h => <th key={h}>{h}</th>)}</tr>{l.addresses.map(r => <tr key={r}>{r.split('|').map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
       <List title="Tasks" items={l.tasks} />
       {l.hints.map((h, i) => <details key={h}><summary>Hint {i + 1}</summary>{h}</details>)}
