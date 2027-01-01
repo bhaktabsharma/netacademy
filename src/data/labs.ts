@@ -139,4 +139,4 @@ interface g0/0
  ip access-group 101 in` },
 ];
 
-export const labs: Lab[] = [...coreLabs, ...moreLabs];
+export const labs: Lab[] = [...coreLabs, ...moreLabs].sort((a, b) => a.module - b.module);

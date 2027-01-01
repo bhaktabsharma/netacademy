@@ -5,6 +5,6 @@ const D: Record<Kind, string> = {
   server: 'M-7-10h14v20H-7zM-4-5h8M-4 0h8M-4 5h2',
   host: 'M-10-8h20v13h-20zM0 5v4M-5 9H5',
 };
-export const kindOf = (n: string): Kind => /^R\d/.test(n) ? 'router' : n === 'Switch' || /^SW\d/.test(n) ? 'switch' : n === 'Server' ? 'server' : 'host';
+export const kindOf = (n: string): Kind => /^(R\d|ISP)/.test(n) ? 'router' : n === 'Switch' || /^SW?\d/.test(n) ? 'switch' : n === 'Server' ? 'server' : 'host';
 export const Device = ({ kind, x, y }: { kind: Kind; x: number; y: number }) =>
   <g className="dev" transform={`translate(${x} ${y})`}><title>{kind}</title><circle r="15" /><path d={D[kind]} /></g>;
