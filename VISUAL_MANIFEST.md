@@ -13,7 +13,7 @@ Counts cover the new data-driven visuals only, not the older built-in widgets.
 | 7 | 12 | 4 | meets minimum |
 | 8 | 12 | 3 | meets minimum |
 | 9 | 10 | 4 | meets minimum |
-| 10 | 11 | 3 | meets minimum |
+| 10 | 11 | 4 | meets minimum |
 | 11 | 12 | 3 | meets minimum |
 | 12 | 10 | 3 | meets minimum |
 | 13 | 10 | 3 | meets minimum |
@@ -24,11 +24,11 @@ Counts cover the new data-driven visuals only, not the older built-in widgets.
 | 18 | 9 | 3 | meets minimum |
 | 19 | 9 | 3 | meets minimum |
 | 20 | 9 | 3 | meets minimum |
-| 21 | 11 | 3 | meets minimum |
+| 21 | 11 | 4 | meets minimum |
 | 22 | 9 | 3 | meets minimum |
 | 23 | 9 | 3 | meets minimum |
 | 24 | 10 | 3 | meets minimum |
-| 25 | 9 | 3 | meets minimum |
+| 25 | 9 | 4 | meets minimum |
 | 26 | 9 | 3 | meets minimum |
 | 27 | 10 | 3 | meets minimum |
 | 28 | 9 | 4 | meets minimum |

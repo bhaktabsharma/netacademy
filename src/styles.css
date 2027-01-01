@@ -54,3 +54,5 @@ textarea,select{font:14px var(--mono);color:inherit;background:var(--s1);border:
 .packet div{overflow-wrap:anywhere}.stack div{display:flex;gap:.75rem;border:1px solid currentColor;margin-bottom:-1px;padding:.35rem .6rem}.stack dt{flex:0 0 42%;font-weight:600}.stack dd{margin:0}
 .packet b{white-space:pre-line;font-size:.75rem}.packet div{padding:.4rem .1rem}.visual .flow{max-width:none;padding:0;font-size:13px}.visual .flow text{font-size:13px}.stack dt{flex-basis:36%}
 .visual .topo text{font-size:11px}.topo .dev circle{fill:var(--bg,Canvas);stroke:currentColor}.topo .dev path{fill:none;stroke:currentColor}
+.marked{position:relative}.marked button{display:block;width:100%;padding:0;border:0}.marked img{display:block;width:100%}.marked span{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;background:#ffb000;color:#000;font:700 .75rem sans-serif;pointer-events:none}
+.visual table{width:100%;table-layout:fixed;font-size:.8rem}.visual th,.visual td{overflow-wrap:anywhere;padding:.3rem}

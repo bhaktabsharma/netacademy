@@ -31,6 +31,13 @@ with sync_playwright() as p:
                     problems.append(f'{where}: fewer than 3 visuals')
                 problems += [f'{where}: {e}' for e in errors]
             page.close()
+    page = browser.new_page()
+    page.goto('http://localhost:4173/#/module/18')
+    button = page.get_by_role('button', name='Next step').first
+    button.click()
+    button.click()
+    if not page.get_by_text('Step 2 of 4: Offer').is_visible():
+        problems.append('module/18: step-through does not advance')
     browser.close()
 print(f'{loads} page loads, {len(problems)} problems')
 print('\n'.join(problems[:20]))

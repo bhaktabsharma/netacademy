@@ -224,8 +224,13 @@ export const visuals: Record<number, Record<string, Visual[]>> = {
   },
 };
 
+const C = (caption: string, rows: [string, string, string][]): Visual => ({ type: 'compare', caption, alt: caption, rows });
+visuals[10]['Worked example: one router hop'].push(C('What R1 rewrites when it forwards the packet.', [['Source MAC', 'PC-A', 'R1 exit interface'], ['Destination MAC', 'R1 inside interface', 'Server'], ['Source IP', '192.168.1.10', '192.168.1.10'], ['Destination IP', '10.0.0.10', '10.0.0.10'], ['TTL', '64', '63']]));
+visuals[21]['VLANs and trunks'].push(C('A frame before and after it enters a trunk (tagged VLAN 10).', [['Addresses', 'Destination and source MAC', 'Destination and source MAC'], ['802.1Q tag', 'none', 'VLAN ID 10'], ['Frame check sequence', 'original', 'recalculated']]));
+visuals[25]['Worked example: PAT on the outside interface'].push(C('An outgoing packet before and after PAT.', [['Source address', '192.168.1.11', '203.0.113.5'], ['Source port', '50000', '50001'], ['Destination', '198.51.100.1:443', '198.51.100.1:443']]));
+
 export function addVisuals(lessons: Record<number, Lesson>) {
   for (const [id, byHeading] of Object.entries(visuals))
     for (const s of lessons[+id].sections) if (byHeading[s.h]) s.visuals = byHeading[s.h];
-  for (const p of photos.filter(p => p.ok)) for (const s of lessons[p.module].sections) if (s.h === p.heading) s.visuals = [...(s.visuals ?? []), { ...p, type: 'image' }];
+  for (const p of photos.filter(p => p.ok)) for (const s of lessons[p.module].sections) if (s.h === p.heading) s.visuals = [...(s.visuals ?? []), { ...p, type: 'image' } as unknown as Visual];
 }

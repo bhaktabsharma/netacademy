@@ -12,6 +12,6 @@
 2. **Accuracy:** new lessons and diagrams have not had an independent source review. No command has been verified on Cisco equipment.
 3. **Labs:** none has been run in Packet Tracer and there are no `.pkt` files.
 4. **Images:** no hardware photos or Cisco screenshots yet. `scripts/fetch-images.mjs` has not been run against Wikimedia Commons.
-5. **Visual depth:** many visuals are labelled boxes. Annotated screenshots, galleries and before/after components are not built.
+5. **Visual depth:** many visuals are labelled boxes. Image galleries are not built. Annotated screenshots, before/after tables and step-through flows exist. See [verification notes](docs/VERIFICATION.md).
 6. **Testing:** no component tests. Light theme and desktop layouts are only partly checked.
 7. **Deployment:** not verified after these changes.
