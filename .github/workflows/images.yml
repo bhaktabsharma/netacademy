@@ -1,0 +1,19 @@
+# Run by hand from the Actions tab. Puts licensed photo candidates on a review branch; none is shown until approved.
+name: Fetch image candidates
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/fetch-images.mjs
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git switch -c image-candidates
+          git add -f image-review.html public/images src/content/photos.json
+          git commit -m "Image candidates for review"
+          git push -f origin image-candidates
