@@ -17,6 +17,7 @@
 - A new lab also needs a diagram in `src/data/labDiagrams.ts`.
 
 ## Captures and browser tests
+- `sudo python3 scripts/capture_lab.py` retakes the lab screenshots. Run it only on a disposable Linux VM, and check every image before committing.
 - Regenerate README screenshots with `python scripts/screenshots.py` while the preview server runs.
 - Regenerate captures with `python scripts/make_captures.py` (needs scapy).
 - After `npm run build`, run `npx vite preview --port 4173`, then `python scripts/smoke.py` (needs Playwright with Chromium).

@@ -4,47 +4,47 @@ Counts cover the new data-driven visuals only, not the older built-in widgets.
 
 | Module | Topics | Visuals | Status |
 |---|---|---|---|
-| 1 | 19 | 3 | meets minimum |
-| 2 | 18 | 3 | meets minimum |
-| 3 | 15 | 3 | meets minimum |
-| 4 | 11 | 3 | meets minimum |
-| 5 | 12 | 3 | meets minimum |
-| 6 | 11 | 3 | meets minimum |
+| 1 | 19 | 4 | meets minimum |
+| 2 | 18 | 5 | meets minimum |
+| 3 | 15 | 4 | meets minimum |
+| 4 | 11 | 4 | meets minimum |
+| 5 | 12 | 4 | meets minimum |
+| 6 | 11 | 4 | meets minimum |
 | 7 | 12 | 4 | meets minimum |
-| 8 | 12 | 3 | meets minimum |
-| 9 | 10 | 4 | meets minimum |
-| 10 | 11 | 4 | meets minimum |
-| 11 | 12 | 3 | meets minimum |
-| 12 | 10 | 3 | meets minimum |
-| 13 | 10 | 3 | meets minimum |
-| 14 | 9 | 3 | meets minimum |
-| 15 | 10 | 3 | meets minimum |
-| 16 | 9 | 3 | meets minimum |
-| 17 | 9 | 3 | meets minimum |
-| 18 | 9 | 3 | meets minimum |
-| 19 | 9 | 3 | meets minimum |
-| 20 | 9 | 3 | meets minimum |
-| 21 | 11 | 4 | meets minimum |
-| 22 | 9 | 3 | meets minimum |
-| 23 | 9 | 3 | meets minimum |
-| 24 | 10 | 3 | meets minimum |
-| 25 | 9 | 4 | meets minimum |
+| 8 | 12 | 4 | meets minimum |
+| 9 | 10 | 5 | meets minimum |
+| 10 | 11 | 5 | meets minimum |
+| 11 | 12 | 4 | meets minimum |
+| 12 | 10 | 4 | meets minimum |
+| 13 | 10 | 4 | meets minimum |
+| 14 | 9 | 4 | meets minimum |
+| 15 | 10 | 5 | meets minimum |
+| 16 | 9 | 4 | meets minimum |
+| 17 | 9 | 4 | meets minimum |
+| 18 | 9 | 4 | meets minimum |
+| 19 | 9 | 4 | meets minimum |
+| 20 | 9 | 4 | meets minimum |
+| 21 | 11 | 5 | meets minimum |
+| 22 | 9 | 5 | meets minimum |
+| 23 | 9 | 4 | meets minimum |
+| 24 | 10 | 4 | meets minimum |
+| 25 | 9 | 6 | meets minimum |
 | 26 | 9 | 3 | meets minimum |
 | 27 | 10 | 3 | meets minimum |
-| 28 | 9 | 4 | meets minimum |
-| 29 | 10 | 3 | meets minimum |
-| 30 | 9 | 3 | meets minimum |
-| 31 | 10 | 3 | meets minimum |
+| 28 | 9 | 5 | meets minimum |
+| 29 | 10 | 4 | meets minimum |
+| 30 | 9 | 4 | meets minimum |
+| 31 | 10 | 4 | meets minimum |
 | 32 | 10 | 4 | meets minimum |
 | 33 | 9 | 3 | meets minimum |
-| 34 | 9 | 3 | meets minimum |
-| 35 | 9 | 3 | meets minimum |
-| 36 | 9 | 3 | meets minimum |
-| 37 | 8 | 3 | meets minimum |
-| 38 | 10 | 3 | meets minimum |
-| 39 | 9 | 3 | meets minimum |
-| 40 | 10 | 3 | meets minimum |
-| 41 | 9 | 3 | meets minimum |
+| 34 | 9 | 5 | meets minimum |
+| 35 | 9 | 4 | meets minimum |
+| 36 | 9 | 4 | meets minimum |
+| 37 | 8 | 4 | meets minimum |
+| 38 | 10 | 4 | meets minimum |
+| 39 | 9 | 4 | meets minimum |
+| 40 | 10 | 4 | meets minimum |
+| 41 | 9 | 4 | meets minimum |
 
 ## Module 1
 - [ ] Start here
@@ -88,7 +88,7 @@ Counts cover the new data-driven visuals only, not the older built-in widgets.
 - [ ] References
 
 ## Module 3
-- [ ] Start here
+- [x] Start here
 - [x] Binary and hex
 - [ ] Classes and casting
 - [x] Special ranges
@@ -186,7 +186,7 @@ Counts cover the new data-driven visuals only, not the older built-in widgets.
 
 ## Module 10
 - [ ] Start here
-- [ ] The journey
+- [x] The journey
 - [x] Router decisions
 - [x] Before the first byte
 - [ ] NAT and captures
@@ -199,7 +199,7 @@ Counts cover the new data-driven visuals only, not the older built-in widgets.
 
 ## Module 11
 - [ ] Start here
-- [ ] Routing table
+- [x] Routing table
 - [x] Choosing routes
 - [ ] Longest prefix match
 - [x] Control and data planes
@@ -224,7 +224,7 @@ Counts cover the new data-driven visuals only, not the older built-in widgets.
 - [ ] Practice
 
 ## Module 13
-- [ ] RIP basics
+- [x] RIP basics
 - [x] RIP versions
 - [x] Timers and loop prevention
 - [ ] Configuration
@@ -436,7 +436,7 @@ Counts cover the new data-driven visuals only, not the older built-in widgets.
 - [ ] Packet Tracer lab
 - [x] Worked example: reading a syslog message
 - [ ] Troubleshooting monitoring
-- [ ] SNMP versions
+- [x] SNMP versions
 - [ ] Worked example: link use from two counters
 - [ ] Practice
 
@@ -503,7 +503,7 @@ Counts cover the new data-driven visuals only, not the older built-in widgets.
 - [ ] Worked example: reading an API response
 - [ ] Troubleshooting automation
 - [ ] Why structured data matters
-- [ ] Worked example: audit an inventory for Telnet
+- [x] Worked example: audit an inventory for Telnet
 - [ ] Practice
 
 ## Module 38
