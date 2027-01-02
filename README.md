@@ -117,3 +117,7 @@ If NetAcademy is useful to you, you can support its development:
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [current audit](AUDIT.md). The Cisco CLI and playground are training models, and the labs have not been run in Packet Tracer.
+
+## Licence
+
+Code: [MIT](LICENSE). Original content: [CC BY-SA 4.0](LICENSE-CONTENT.md).

@@ -134,5 +134,827 @@
     "Packet bytes: the raw data in hexadecimal"
    ]
   ]
+ },
+ {
+  "id": "lab-ping",
+  "ok": true,
+  "module": 1,
+  "heading": "Performance",
+  "src": "images/lab-ping.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: ping reports round-trip latency.",
+  "caption": "Linux lab: ping reports round-trip latency.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-curl",
+  "ok": true,
+  "module": 2,
+  "heading": "Worked example: opening a web page",
+  "src": "images/lab-curl.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: the HTTP exchange behind a page.",
+  "caption": "Linux lab: the HTTP exchange behind a page.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-addr",
+  "ok": true,
+  "module": 3,
+  "heading": "Start here",
+  "src": "images/lab-addr.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: the IPv4 address on an interface.",
+  "caption": "Linux lab: the IPv4 address on an interface.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-ipcalc",
+  "ok": true,
+  "module": 4,
+  "heading": "Sizes",
+  "src": "images/lab-ipcalc.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: ipcalc breaks down a /27.",
+  "caption": "Linux lab: ipcalc breaks down a /27.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-vlsm",
+  "ok": true,
+  "module": 5,
+  "heading": "VLSM allocation",
+  "src": "images/lab-vlsm.png",
+  "width": 620,
+  "height": 592,
+  "alt": "Linux lab: ipcalc allocates 100, 50 and 25 hosts.",
+  "caption": "Linux lab: ipcalc allocates 100, 50 and 25 hosts.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-encap",
+  "ok": true,
+  "module": 6,
+  "heading": "Encapsulation",
+  "src": "images/lab-encap.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: Ethernet, IP, TCP and HTTP in one frame.",
+  "caption": "Wireshark, real lab traffic: Ethernet, IP, TCP and HTTP in one frame.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-ethtool",
+  "ok": true,
+  "module": 8,
+  "heading": "Power and negotiation",
+  "src": "images/lab-ethtool.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: speed and duplex of a virtual link.",
+  "caption": "Linux lab: speed and duplex of a virtual link.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-arp",
+  "ok": true,
+  "module": 9,
+  "heading": "ARP",
+  "src": "images/lab-arp.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: ARP requests and replies.",
+  "caption": "Wireshark, real lab traffic: ARP requests and replies.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-trace",
+  "ok": true,
+  "module": 10,
+  "heading": "The journey",
+  "src": "images/lab-trace.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: traceroute shows each router.",
+  "caption": "Linux lab: traceroute shows each router.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-route",
+  "ok": true,
+  "module": 11,
+  "heading": "Routing table",
+  "src": "images/lab-route.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: FRRouting (not Cisco IOS), routes with their source codes.",
+  "caption": "Linux lab: FRRouting (not Cisco IOS), routes with their source codes.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-static",
+  "ok": true,
+  "module": 12,
+  "heading": "Forms of static route",
+  "src": "images/lab-static.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: adding and listing a static route.",
+  "caption": "Linux lab: adding and listing a static route.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-rip",
+  "ok": true,
+  "module": 13,
+  "heading": "RIP basics",
+  "src": "images/lab-rip.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: RIPv2 messages.",
+  "caption": "Wireshark, real lab traffic: RIPv2 messages.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-eigrp",
+  "ok": true,
+  "module": 14,
+  "heading": "Neighbours and packets",
+  "src": "images/lab-eigrp.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: EIGRP hellos from FRRouting.",
+  "caption": "Wireshark, real lab traffic: EIGRP hellos from FRRouting.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-ospf",
+  "ok": true,
+  "module": 15,
+  "heading": "Link state",
+  "src": "images/lab-ospf.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: OSPF packets between two routers.",
+  "caption": "Wireshark, real lab traffic: OSPF packets between two routers.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-ospfn",
+  "ok": true,
+  "module": 15,
+  "heading": "Neighbours",
+  "src": "images/lab-ospfn.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: FRRouting (not Cisco IOS), an OSPF neighbour.",
+  "caption": "Linux lab: FRRouting (not Cisco IOS), an OSPF neighbour.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-dhcp",
+  "ok": true,
+  "module": 18,
+  "heading": "DORA and leases",
+  "src": "images/lab-dhcp.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: the DHCP exchange.",
+  "caption": "Wireshark, real lab traffic: the DHCP exchange.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-acl",
+  "ok": true,
+  "module": 19,
+  "heading": "How ACLs work",
+  "src": "images/lab-acl.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: an nftables rule that drops Telnet, much like an ACL.",
+  "caption": "Linux lab: an nftables rule that drops Telnet, much like an ACL.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-fdb",
+  "ok": true,
+  "module": 20,
+  "heading": "Forwarding",
+  "src": "images/lab-fdb.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: a bridge MAC address table.",
+  "caption": "Linux lab: a bridge MAC address table.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-stp",
+  "ok": true,
+  "module": 21,
+  "heading": "Spanning tree",
+  "src": "images/lab-stp.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: spanning tree BPDUs.",
+  "caption": "Wireshark, real lab traffic: spanning tree BPDUs.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-dig",
+  "ok": true,
+  "module": 24,
+  "heading": "Hierarchy and resolution",
+  "src": "images/lab-dig.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: a DNS query to a lab server.",
+  "caption": "Linux lab: a DNS query to a lab server.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-natin",
+  "ok": true,
+  "module": 25,
+  "heading": "Terms",
+  "src": "images/lab-natin.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: before NAT, the source is the inside host 10.0.1.10.",
+  "caption": "Wireshark, real lab traffic: before NAT, the source is the inside host 10.0.1.10.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-natout",
+  "ok": true,
+  "module": 25,
+  "heading": "Terms",
+  "src": "images/lab-natout.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: after NAT, the source is the router address 10.0.12.1.",
+  "caption": "Wireshark, real lab traffic: after NAT, the source is the router address 10.0.12.1.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-tls",
+  "ok": true,
+  "module": 28,
+  "heading": "Web and TLS",
+  "src": "images/lab-tls.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: a TLS handshake.",
+  "caption": "Wireshark, real lab traffic: a TLS handshake.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-fw",
+  "ok": true,
+  "module": 30,
+  "heading": "Zones and firewalls",
+  "src": "images/lab-fw.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: firewall rules on a router.",
+  "caption": "Linux lab: firewall rules on a router.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-bgp",
+  "ok": true,
+  "module": 34,
+  "heading": "BGP basics",
+  "src": "images/lab-bgp.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: FRRouting (not Cisco IOS), a BGP neighbour summary.",
+  "caption": "Linux lab: FRRouting (not Cisco IOS), a BGP neighbour summary.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-bgpw",
+  "ok": true,
+  "module": 34,
+  "heading": "Worked example: eBGP between two networks",
+  "src": "images/lab-bgpw.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: BGP messages.",
+  "caption": "Wireshark, real lab traffic: BGP messages.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-netns",
+  "ok": true,
+  "module": 36,
+  "heading": "Containers",
+  "src": "images/lab-netns.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: network namespaces, the isolation containers use.",
+  "caption": "Linux lab: network namespaces, the isolation containers use.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-python",
+  "ok": true,
+  "module": 37,
+  "heading": "Worked example: audit an inventory for Telnet",
+  "src": "images/lab-python.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: the audit script and its output.",
+  "caption": "Linux lab: the audit script and its output.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-nmap",
+  "ok": true,
+  "module": 38,
+  "heading": "Worked example: reading scan results",
+  "src": "images/lab-nmap.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: an authorised scan of a lab host.",
+  "caption": "Linux lab: an authorised scan of a lab host.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-hash",
+  "ok": true,
+  "module": 40,
+  "heading": "Worked example: hashing evidence",
+  "src": "images/lab-hash.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: matching hashes of a capture and its copy.",
+  "caption": "Linux lab: matching hashes of a capture and its copy.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-ssh",
+  "ok": true,
+  "module": 17,
+  "heading": "Telnet and SSH",
+  "src": "images/lab-ssh.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: SSH version and key exchange; what follows is encrypted.",
+  "caption": "Wireshark, real lab traffic: SSH version and key exchange; what follows is encrypted.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-lock",
+  "ok": true,
+  "module": 23,
+  "heading": "Why port security",
+  "src": "images/lab-lock.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: a locked bridge port, similar to port security, drops an unapproved MAC address.",
+  "caption": "Linux lab: a locked bridge port, similar to port security, drops an unapproved MAC address.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-vrrp",
+  "ok": true,
+  "module": 35,
+  "heading": "Gateway redundancy",
+  "src": "images/lab-vrrp.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: VRRP advertisements, the open-standard counterpart of HSRP.",
+  "caption": "Wireshark, real lab traffic: VRRP advertisements, the open-standard counterpart of HSRP.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-syn",
+  "ok": true,
+  "module": 39,
+  "heading": "Wireless, IP, transport and routing",
+  "src": "images/lab-syn.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: a firewall rule that rate-limits TCP SYN packets.",
+  "caption": "Linux lab: a firewall rule that rate-limits TCP SYN packets.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-redist",
+  "ok": true,
+  "module": 16,
+  "heading": "Why and where",
+  "src": "images/lab-redist.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: FRRouting (not Cisco IOS), a static route redistributed into OSPF appears with metric 20.",
+  "caption": "Linux lab: FRRouting (not Cisco IOS), a static route redistributed into OSPF appears with metric 20.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-vpn",
+  "ok": true,
+  "module": 29,
+  "heading": "VPN types",
+  "src": "images/lab-vpn.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: an OpenVPN tunnel carries a ping inside encrypted UDP.",
+  "caption": "Wireshark, real lab traffic: an OpenVPN tunnel carries a ping inside encrypted UDP.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-mtr",
+  "ok": true,
+  "module": 41,
+  "heading": "Troubleshooting method",
+  "src": "images/lab-mtr.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: mtr reports loss and delay at every hop.",
+  "caption": "Linux lab: mtr reports loss and delay at every hop.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-lacpw",
+  "ok": true,
+  "module": 22,
+  "heading": "Negotiation",
+  "src": "images/lab-lacpw.png",
+  "width": 750,
+  "height": 550,
+  "alt": "Wireshark, real lab traffic: Open vSwitch (not Cisco IOS) exchanging LACP messages.",
+  "caption": "Wireshark, real lab traffic: Open vSwitch (not Cisco IOS) exchanging LACP messages.",
+  "credit": "Own Linux lab, NetAcademy",
+  "marks": [
+   [
+    45,
+    13,
+    "Display filter"
+   ],
+   [
+    62,
+    33,
+    "Packet list"
+   ],
+   [
+    30,
+    80,
+    "Packet details"
+   ],
+   [
+    80,
+    80,
+    "Packet bytes"
+   ]
+  ]
+ },
+ {
+  "id": "lab-lacp",
+  "ok": true,
+  "module": 22,
+  "heading": "Worked example: LACP bundle",
+  "src": "images/lab-lacp.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: Open vSwitch (not Cisco IOS) showing a negotiated two-link bundle.",
+  "caption": "Linux lab: Open vSwitch (not Cisco IOS) showing a negotiated two-link bundle.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-ss",
+  "ok": true,
+  "module": 2,
+  "heading": "Ports and sockets",
+  "src": "images/lab-ss.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: listening TCP sockets and their port numbers.",
+  "caption": "Linux lab: listening TCP sockets and their port numbers.",
+  "credit": "Own Linux lab, NetAcademy"
+ },
+ {
+  "id": "lab-snmp",
+  "ok": true,
+  "module": 31,
+  "heading": "SNMP versions",
+  "src": "images/lab-snmp.png",
+  "width": 708,
+  "height": 412,
+  "alt": "Linux lab: SNMPv2c sends the community string \"public\" in clear text.",
+  "caption": "Linux lab: SNMPv2c sends the community string \"public\" in clear text.",
+  "credit": "Own Linux lab, NetAcademy"
  }
 ]
